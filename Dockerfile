@@ -8,14 +8,12 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 WORKDIR /app
 COPY . .
 
-RUN cp .env.example .env \
-    && sed -i 's/DB_CONNECTION=.*/DB_CONNECTION=sqlite/' .env \
-    && composer install --no-dev --optimize-autoloader --no-interaction \
-    && php artisan key:generate \
-    && mkdir -p database \
-    && touch database/database.sqlite \
-    && php artisan migrate --force \
-    && php artisan storage:link
+RUN echo "APP_NAME=Laravel\nAPP_ENV=production\nAPP_KEY=\nAPP_DEBUG=true\nDB_CONNECTION=sqlite" > .env
+RUN composer install --no-dev --optimize-autoloader --no-interaction
+RUN php artisan key:generate
+RUN mkdir -p database && touch database/database.sqlite
+RUN php artisan migrate --force
+RUN php artisan storage:link
 
 EXPOSE 8000
 CMD php artisan serve --host=0.0.0.0 --port=8000
