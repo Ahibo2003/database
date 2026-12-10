@@ -20,6 +20,14 @@ body {
   min-height: 100vh;
   margin: 0;
 }
+    @if ($errors->any())
+    <div style="background: #fee2e2; color: #b91c1c; padding: 10px; border-radius: 5px; margin-bottom: 15px;">
+        @foreach ($errors->all() as $error)
+            <p>{{ $error }}</p>
+        @endforeach
+    </div>
+@endif
+
 
 form {
   display: flex;
